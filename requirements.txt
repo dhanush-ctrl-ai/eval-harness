@@ -1,0 +1,11 @@
+anthropic              # Claude backend
+requests               # Ollama + Rust engine backends
+sentence-transformers   # SimilarityScorer
+numpy                    # SimilarityScorer cosine similarity
+langsmith               # LangSmith reporter
+transformers            # HFLocalBackend (optional)
+torch                   # HFLocalBackend (optional)
+pyyaml                  # config loading
+pytest                  # tests
+pytest-asyncio          # async pipeline tests
+rich                    # terminal table in local reporter

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "rust-001",
+    "input": "Explain ownership in Rust",
+    "reference": "Each value in Rust has a single owner. When the owner goes out of scope, the value is dropped.",
+    "criteria": "Must mention single owner, scope, memory safety",
+    "tags": ["ownership", "beginner"]
+  },
+  {
+    "id": "rust-002",
+    "input": "What does Box<T> do?",
+    "reference": "Box<T> heap-allocates a value and gives you an owned pointer to it.",
+    "criteria": "Must mention heap allocation and ownership",
+    "tags": ["smart-pointers", "intermediate"]
+  },
+  {
+    "id": "rust-003",
+    "input": "What is borrowing in Rust?",
+    "reference": "Borrowing lets code access a value via a reference without taking ownership of it.",
+    "criteria": "Must mention references and not taking ownership",
+    "tags": ["ownership", "beginner"]
+  },
+  {
+    "id": "rust-004",
+    "input": "What is the difference between a mutable and immutable reference?",
+    "reference": "An immutable reference (&T) allows read-only access and many can exist at once. A mutable reference (&mut T) allows read-write access but only one can exist at a time, and it excludes all other references.",
+    "criteria": "Must mention &T vs &mut T and the exclusivity rule",
+    "tags": ["ownership", "borrowing", "beginner"]
+  },
+  {
+    "id": "rust-005",
+    "input": "What are lifetimes in Rust and why do they exist?",
+    "reference": "Lifetimes are annotations that describe how long references are valid, used by the borrow checker to prevent dangling references without a garbage collector.",
+    "criteria": "Must mention borrow checker and preventing dangling references",
+    "tags": ["lifetimes", "intermediate"]
+  },
+  {
+    "id": "rust-006",
+    "input": "Explain the difference between Rc<T> and Arc<T>",
+    "reference": "Rc<T> is a single-threaded reference-counted pointer for shared ownership. Arc<T> is the thread-safe atomic equivalent, usable across threads at the cost of atomic increment/decrement overhead.",
+    "criteria": "Must mention reference counting and thread safety difference",
+    "tags": ["smart-pointers", "concurrency", "intermediate"]
+  },
+  {
+    "id": "rust-007",
+    "input": "What is a trait in Rust?",
+    "reference": "A trait defines a set of methods a type must implement, similar to an interface, enabling shared behavior across different types.",
+    "criteria": "Must mention shared behavior and method signatures",
+    "tags": ["traits", "beginner"]
+  },
+  {
+    "id": "rust-008",
+    "input": "What is the difference between trait objects and generics?",
+    "reference": "Generics are monomorphized at compile time for zero-cost static dispatch, while trait objects (dyn Trait) use dynamic dispatch via a vtable, trading some performance for flexibility with heterogeneous types.",
+    "criteria": "Must mention static vs dynamic dispatch",
+    "tags": ["traits", "generics", "advanced"]
+  },
+  {
+    "id": "rust-009",
+    "input": "How does Rust handle errors without exceptions?",
+    "reference": "Rust uses the Result<T, E> enum to represent success or failure explicitly, forcing callers to handle errors via pattern matching, ?, or combinators instead of throwing exceptions.",
+    "criteria": "Must mention Result<T, E> and explicit handling",
+    "tags": ["error-handling", "beginner"]
+  },
+  {
+    "id": "rust-010",
+    "input": "What is the difference between Option<T> and Result<T, E>?",
+    "reference": "Option<T> represents a value that may or may not exist (Some/None), while Result<T, E> represents an operation that can succeed or fail with an error (Ok/Err).",
+    "criteria": "Must mention Some/None vs Ok/Err",
+    "tags": ["error-handling", "beginner"]
+  },
+  {
+    "id": "rust-011",
+    "input": "What does the ? operator do in Rust?",
+    "reference": "The ? operator propagates an error or None out of the current function early, unwrapping Ok/Some values and returning Err/None otherwise, reducing boilerplate error handling.",
+    "criteria": "Must mention early return and error propagation",
+    "tags": ["error-handling", "intermediate"]
+  },
+  {
+    "id": "rust-012",
+    "input": "What is pattern matching used for in Rust?",
+    "reference": "Pattern matching with match, if let, or while let destructures enums, structs, and other data, exhaustively handling all possible cases at compile time.",
+    "criteria": "Must mention match and exhaustiveness",
+    "tags": ["pattern-matching", "beginner"]
+  },
+  {
+    "id": "rust-013",
+    "input": "What is a closure in Rust?",
+    "reference": "A closure is an anonymous function that can capture variables from its enclosing scope, implementing one of the Fn, FnMut, or FnOnce traits depending on how it captures.",
+    "criteria": "Must mention capturing the environment and Fn/FnMut/FnOnce",
+    "tags": ["closures", "intermediate"]
+  },
+  {
+    "id": "rust-014",
+    "input": "What are iterators in Rust and why are they considered zero-cost?",
+    "reference": "Iterators implement the Iterator trait and lazily produce values on demand. The compiler inlines and optimizes iterator chains so they compile down to loops as efficient as hand-written code, hence 'zero-cost abstraction'.",
+    "criteria": "Must mention the Iterator trait, laziness, and zero-cost abstraction",
+    "tags": ["iterators", "intermediate"]
+  },
+  {
+    "id": "rust-015",
+    "input": "How does Rust prevent data races at compile time?",
+    "reference": "The ownership and borrowing rules ensure that data is either accessed by one mutable reference or many immutable references at a time, and the Send/Sync traits control which types can safely cross thread boundaries, catching data races at compile time.",
+    "criteria": "Must mention borrowing rules and Send/Sync",
+    "tags": ["concurrency", "advanced"]
+  },
+  {
+    "id": "rust-016",
+    "input": "What is the difference between a slice and a Vec in Rust?",
+    "reference": "A Vec<T> is a growable, heap-allocated, owned collection, while a slice (&[T]) is a borrowed, fixed-size view into a contiguous sequence of elements, which could be backed by a Vec, array, or other storage.",
+    "criteria": "Must mention ownership vs borrowed view",
+    "tags": ["slices", "beginner"]
+  },
+  {
+    "id": "rust-017",
+    "input": "What is the purpose of the unsafe keyword in Rust?",
+    "reference": "unsafe allows operations the compiler cannot verify are memory-safe, such as dereferencing raw pointers or calling FFI functions, shifting the safety guarantee from the compiler to the programmer for that block.",
+    "criteria": "Must mention raw pointers or FFI and manual safety responsibility",
+    "tags": ["unsafe", "advanced"]
+  },
+  {
+    "id": "rust-018",
+    "input": "What is async/await used for in Rust?",
+    "reference": "async/await lets code write non-blocking asynchronous operations in a sequential style; async fn returns a Future that is driven to completion by an executor/runtime like Tokio.",
+    "criteria": "Must mention Future and the need for a runtime/executor",
+    "tags": ["concurrency", "async", "advanced"]
+  }
+]

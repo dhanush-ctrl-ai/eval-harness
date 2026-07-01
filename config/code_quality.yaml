@@ -1,0 +1,31 @@
+experiment_name: code-quality-v1
+
+backends:
+  task:
+    type: ollama
+    model: llama3
+  judge:
+    type: claude
+    model: claude-sonnet-4-6
+
+dataset: datasets/code_output.json
+
+layers:
+  - type: rule_based
+    rules:
+      max_length: 1500
+      must_not_contain: ["I cannot", "as an AI", "TODO"]
+  - type: similarity
+    threshold: 0.55
+  - type: llm_judge
+    backend: judge
+    rubric: "Rate this code for correctness, edge-case handling, and idiomatic style. 1-5."
+  - type: human_review
+    sample_rate: 0.15
+    escalate_below: 0.4
+
+stop_on_fail: true
+max_concurrency: 2
+
+reporters:
+  - type: local

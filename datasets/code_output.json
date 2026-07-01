@@ -1,0 +1,114 @@
+[
+  {
+    "id": "code-001",
+    "input": "Write a Python function that reverses a string.",
+    "reference": "def reverse_string(s):\n    return s[::-1]",
+    "criteria": "Must handle empty string; should use idiomatic Python slicing rather than a manual loop",
+    "tags": ["python", "strings", "beginner"]
+  },
+  {
+    "id": "code-002",
+    "input": "Write a Python function that checks whether a string is a palindrome, ignoring case and spaces.",
+    "reference": "def is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]",
+    "criteria": "Must ignore case and non-alphanumeric characters; must handle empty string",
+    "tags": ["python", "strings", "beginner"]
+  },
+  {
+    "id": "code-003",
+    "input": "Write a Python function that removes duplicate items from a list while preserving order.",
+    "reference": "def dedupe(items):\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result",
+    "criteria": "Must preserve original order; must handle unhashable-safe types or note the limitation",
+    "tags": ["python", "lists", "beginner"]
+  },
+  {
+    "id": "code-004",
+    "input": "Write a Python function that computes the nth Fibonacci number efficiently.",
+    "reference": "def fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a",
+    "criteria": "Must run in O(n) time, not naive exponential recursion; must handle n=0",
+    "tags": ["python", "algorithms", "intermediate"]
+  },
+  {
+    "id": "code-005",
+    "input": "Write a Python function that performs binary search on a sorted list and returns the index of the target, or -1 if not found.",
+    "reference": "def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+    "criteria": "Must handle empty list; must avoid infinite loops; must return -1 when not found",
+    "tags": ["python", "algorithms", "intermediate"]
+  },
+  {
+    "id": "code-006",
+    "input": "Write a JavaScript function that debounces another function by a given delay in milliseconds.",
+    "reference": "function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}",
+    "criteria": "Must clear the previous timer on each call; must forward arguments to the wrapped function",
+    "tags": ["javascript", "async", "intermediate"]
+  },
+  {
+    "id": "code-007",
+    "input": "Write a JavaScript function that deep-clones a plain object (no functions, no circular references).",
+    "reference": "function deepClone(obj) {\n  return JSON.parse(JSON.stringify(obj));\n}",
+    "criteria": "Should note limitations (no functions, dates, or circular refs) or handle them explicitly",
+    "tags": ["javascript", "objects", "beginner"]
+  },
+  {
+    "id": "code-008",
+    "input": "Write a SQL-facing Python function using parameterized queries to fetch a user by email, avoiding SQL injection.",
+    "reference": "def get_user_by_email(cursor, email):\n    cursor.execute(\"SELECT * FROM users WHERE email = %s\", (email,))\n    return cursor.fetchone()",
+    "criteria": "Must use parameterized queries, not string formatting/concatenation, to prevent SQL injection",
+    "tags": ["python", "security", "intermediate"]
+  },
+  {
+    "id": "code-009",
+    "input": "Here is a Python loop that is supposed to sum a list but has an off-by-one bug: `total = 0\\nfor i in range(1, len(nums)):\\n    total += nums[i]`. Fix it.",
+    "reference": "total = 0\nfor i in range(len(nums)):\n    total += nums[i]",
+    "criteria": "Must fix the range to start at 0 so the first element isn't skipped",
+    "tags": ["python", "debugging", "beginner"]
+  },
+  {
+    "id": "code-010",
+    "input": "Write a Rust function that safely divides two integers, returning a Result instead of panicking on division by zero.",
+    "reference": "fn safe_divide(a: i32, b: i32) -> Result<i32, String> {\n    if b == 0 {\n        Err(\"division by zero\".to_string())\n    } else {\n        Ok(a / b)\n    }\n}",
+    "criteria": "Must return Result<T, E> and explicitly check for zero divisor instead of letting it panic",
+    "tags": ["rust", "error-handling", "beginner"]
+  },
+  {
+    "id": "code-011",
+    "input": "Write a thread-safe counter in Rust using Arc<Mutex<T>> that can be incremented from multiple threads.",
+    "reference": "use std::sync::{Arc, Mutex};\nuse std::thread;\n\nlet counter = Arc::new(Mutex::new(0));\nlet mut handles = vec![];\nfor _ in 0..10 {\n    let counter = Arc::clone(&counter);\n    handles.push(thread::spawn(move || {\n        let mut num = counter.lock().unwrap();\n        *num += 1;\n    }));\n}\nfor handle in handles {\n    handle.join().unwrap();\n}",
+    "criteria": "Must use Arc for shared ownership across threads and Mutex for exclusive mutable access",
+    "tags": ["rust", "concurrency", "advanced"]
+  },
+  {
+    "id": "code-012",
+    "input": "Write a Python function that reads a file and returns its contents, properly closing the file even if an error occurs.",
+    "reference": "def read_file(path):\n    with open(path) as f:\n        return f.read()",
+    "criteria": "Must use a context manager (with statement) or equivalent guaranteed cleanup, not a bare open() without closing",
+    "tags": ["python", "io", "beginner"]
+  },
+  {
+    "id": "code-013",
+    "input": "Write a Python unit test (using pytest) for a function `add(a, b)` that returns the sum of two numbers.",
+    "reference": "def test_add():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0",
+    "criteria": "Must include at least one edge case beyond the happy path (e.g. negative numbers or zero)",
+    "tags": ["python", "testing", "beginner"]
+  },
+  {
+    "id": "code-014",
+    "input": "Refactor this Python code to use a list comprehension instead of a manual loop: `squares = []\\nfor x in range(10):\\n    if x % 2 == 0:\\n        squares.append(x * x)`",
+    "reference": "squares = [x * x for x in range(10) if x % 2 == 0]",
+    "criteria": "Must produce an equivalent list comprehension preserving the filter condition",
+    "tags": ["python", "refactoring", "beginner"]
+  },
+  {
+    "id": "code-015",
+    "input": "Write a JavaScript async function that fetches JSON from a URL and handles network errors gracefully.",
+    "reference": "async function fetchJson(url) {\n  try {\n    const response = await fetch(url);\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    return await response.json();\n  } catch (err) {\n    console.error('fetch failed:', err);\n    throw err;\n  }\n}",
+    "criteria": "Must check response.ok and handle/propagate errors instead of silently returning undefined",
+    "tags": ["javascript", "async", "error-handling", "intermediate"]
+  },
+  {
+    "id": "code-016",
+    "input": "Write a Python generator function that yields batches of a given size from an iterable.",
+    "reference": "def batched(iterable, size):\n    batch = []\n    for item in iterable:\n        batch.append(item)\n        if len(batch) == size:\n            yield batch\n            batch = []\n    if batch:\n        yield batch",
+    "criteria": "Must use yield (a generator, not building the full list in memory) and handle a final partial batch",
+    "tags": ["python", "generators", "intermediate"]
+  }
+]
