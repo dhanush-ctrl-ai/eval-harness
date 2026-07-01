@@ -1,0 +1,9 @@
+# Minimal deps to run the test suite (tests use mocks/fakes for anthropic,
+# sentence-transformers, transformers, torch, and langsmith -- none of those
+# heavy/optional deps need to be installed to run `pytest`).
+requests
+pyyaml
+numpy
+pytest
+pytest-asyncio
+rich

@@ -1,5 +1,7 @@
 # eval-harness
 
+[![Tests](https://github.com/dhanush-ctrl-ai/eval-harness/actions/workflows/tests.yml/badge.svg)](https://github.com/dhanush-ctrl-ai/eval-harness/actions/workflows/tests.yml)
+
 A configurable, plug-and-play evaluation pipeline for text-based LLM output. Supports local and cloud model backends, layered scoring (cheap checks first, expensive LLM judges last), and swapping any component via YAML — no code changes required.
 
 ```
@@ -118,10 +120,11 @@ Reference the new `type` name from YAML and it's live — no other code changes 
 ## Tests
 
 ```bash
+pip install -r requirements-test.txt   # lightweight subset -- no torch/transformers/anthropic needed
 pytest tests/ -v
 ```
 
-All 55+ tests run against mocks/fakes — no live network calls, API keys, or running services required.
+All 55+ tests run against mocks/fakes — no live network calls, API keys, or running services required. CI runs this on every push/PR across Python 3.10-3.13 (see [.github/workflows/tests.yml](.github/workflows/tests.yml)).
 
 ## Project layout
 
